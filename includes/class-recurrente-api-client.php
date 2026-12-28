@@ -18,6 +18,12 @@ class Recurrente_API_Client {
 
 	const BASE_URL = 'https://app.recurrente.com/api';
 
+	/**
+	 * The dated API version this plugin was written for. A store that upgrades
+	 * its account for its own code must not change what the plugin reads.
+	 */
+	const API_VERSION = '2026-12-28';
+
 	private $secret_key;
 
 	public function __construct( $secret_key ) {
@@ -89,9 +95,10 @@ class Recurrente_API_Client {
 
 	private function headers() {
 		return array(
-			'Content-Type' => 'application/json',
-			'Accept'       => 'application/json',
-			'X-SECRET-KEY' => $this->secret_key,
+			'Content-Type'       => 'application/json',
+			'Accept'             => 'application/json',
+			'X-SECRET-KEY'       => $this->secret_key,
+			'Recurrente-Version' => self::API_VERSION,
 		);
 	}
 
