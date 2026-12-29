@@ -4,7 +4,7 @@ Tags: payments, payment gateway, recurrente, guatemala, subscriptions
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 0.1.4
+Stable tag: 0.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -83,6 +83,9 @@ Use card 4242 4242 4242 4242 for a successful test payment. Recurrente sends sim
 TEST endpoint, so your WordPress site must have a public URL to verify the complete order flow.
 
 == Changelog ==
+
+= 0.1.5 =
+* Add: every API request asks for the version the plugin was written for, so upgrading your account's API version does not change what the plugin receives.
 
 = 0.1.4 =
 * Add: recurrente_checkout_item_tax_category filter to classify checkout items as service or good.
