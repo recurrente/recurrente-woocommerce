@@ -459,3 +459,13 @@ foreach ( array( 'posts', 'post_meta', 'hpos' ) as $cache_group ) {
 			&& $order->is_paid() && array() === $GLOBALS['recurrente_binding_http'] && array() === $order->status_updates;
 	} );
 }
+
+it( 'asks for the API version the plugin was written for', function () {
+	$GLOBALS['recurrente_binding_http'] = array();
+	unset( $GLOBALS['recurrente_binding_response_for_request'] );
+	$GLOBALS['recurrente_binding_response'] = array( 'response' => array( 'code' => 200 ), 'body' => '[]' );
+	( new Recurrente_API_Client( 'sk_live_abc' ) )->list_webhook_endpoints();
+	list( , $args ) = end( $GLOBALS['recurrente_binding_http'] );
+	unset( $GLOBALS['recurrente_binding_response'] );
+	return '2026-12-28' === $args['headers']['Recurrente-Version'] && 'sk_live_abc' === $args['headers']['X-SECRET-KEY'];
+} );
